@@ -1,0 +1,30 @@
+services:
+  app:
+    build:
+      context: .
+      target: app
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./storage:/var/www/html/storage
+    networks:
+      - sigmap
+
+  nginx:
+    build:
+      context: .
+      target: nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      # Serve uploaded files from storage/app/public
+      - ./storage/app/public:/var/www/html/public/storage:ro
+    networks:
+      - sigmap
+    depends_on:
+      - app
+
+networks:
+  sigmap:
+    driver: bridge

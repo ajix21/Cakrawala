@@ -69,6 +69,7 @@ COPY --chown=www-data:www-data --from=node-builder /app/public/build ./public/bu
 RUN chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
 
+COPY docker/php/php.ini /usr/local/etc/php/conf.d/app.ini
 COPY docker/php/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 

@@ -1,6 +1,7 @@
 vendor/
 node_modules/
 public/build/
+bootstrap/cache/
 .env
 .env.local
 .env.*.local

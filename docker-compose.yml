@@ -9,6 +9,12 @@ services:
       - ./storage:/var/www/html/storage
     networks:
       - sigmap
+    healthcheck:
+      test: ["CMD", "php-fpm", "-t"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
 
   nginx:
     build:
@@ -23,7 +29,8 @@ services:
     networks:
       - sigmap
     depends_on:
-      - app
+      app:
+        condition: service_healthy
 
 networks:
   sigmap:
